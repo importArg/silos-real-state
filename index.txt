@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grupo Silos Real Estate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fuentes con más personalidad -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --azul: #0a1a2f;
+      --dorado: #d5a048;
+      --blanco: #ffffff;
+      --texto-claro: #f5f5f5;
+      --texto-gris: #bfc5d2;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.35);
+      --radius-card: 18px;
+      --transition-base: 0.25s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: var(--azul);
+      color: var(--texto-claro);
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #122842 0, #020814 55%);
+    }
+
+    /* NAVBAR */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        to bottom,
+        rgba(2, 8, 20, 0.9),
+        rgba(2, 8, 20, 0.4)
+      );
+      border-bottom: 1px solid rgba(213, 160, 72, 0.25);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .nav-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(213, 160, 72, 0.6);
+      box-shadow: 0 0 18px rgba(213, 160, 72, 0.25);
+      animation: logoFade 0.9s ease-out both;
+      background: #020814;
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-title h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .nav-title span {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      color: var(--texto-gris);
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 1.6rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .nav-center a {
+      position: relative;
+      padding-bottom: 0.35rem;
+    }
+
+    .nav-center a::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--dorado);
+      transform: translateX(-50%);
+      transition: width var(--transition-base);
+    }
+
+    .nav-center a:hover::after {
+      width: 90%;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid rgba(213, 160, 72, 0.9);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      background: radial-gradient(circle at top left, #d5a048 0, #7c5a1c 80%);
+      color: #111;
+      box-shadow: 0 10px 30px rgba(213, 160, 72, 0.35);
+      transform-origin: center;
+      transition: transform var(--transition-base),
+        box-shadow var(--transition-base), filter var(--transition-base);
+      font-weight: 600;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 18px 40px rgba(213, 160, 72, 0.5);
+      filter: brightness(1.05);
+    }
+
+    .social-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(213, 160, 72, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--texto-gris);
+      cursor: pointer;
+      background: rgba(2, 8, 20, 0.9);
+      transition: background var(--transition-base),
+        border-color var(--transition-base), transform var(--transition-base),
+        color var(--transition-base);
+    }
+
+    .social-btn:hover {
+      background: rgba(213, 160, 72, 0.18);
+      border-color: rgba(213, 160, 72, 0.95);
+      color: var(--dorado);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        justify-content: space-between;
+      }
+      .nav-center {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 0.4rem;
+      }
+    }
+
+    /* HERO */
+
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem 4.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 4rem;
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(213, 160, 72, 0.4);
+      background: radial-gradient(
+        circle at top left,
+        rgba(213, 160, 72, 0.2),
+        rgba(1, 7, 14, 0.9)
+      );
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--texto-gris);
+      margin-bottom: 1.2rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--dorado);
+      box-shadow: 0 0 12px rgba(213, 160, 72, 0.9);
+    }
+
+    .hero h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.3rem, 3vw + 1rem, 3.4rem);
+      line-height: 1.1;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h2 span.highlight {
+      color: var(--dorado);
+    }
+
+    .hero p {
+      max-width: 30rem;
+      color: var(--texto-gris);
+      margin-bottom: 1.8rem;
+      font-size: 0.98rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition-base),
+        box-shadow var(--transition-base), background var(--transition-base),
+        color var(--transition-base), border-color var(--transition-base),
+        filter var(--transition-base);
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at top left, #d5a048 0, #7c5a1c 80%);
+      color: #111;
+      border-color: rgba(213, 160, 72, 0.9);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 24px 45px rgba(213, 160, 72, 0.55);
+      filter: brightness(1.05);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--texto-claro);
+      border-color: rgba(213, 160, 72, 0.5);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(5, 15, 30, 0.9);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6rem;
+      margin-top: 1.8rem;
+      font-size: 0.8rem;
+      color: var(--texto-gris);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .hero-meta span strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--dorado);
+      margin-bottom: 0.2rem;
+    }
+
+    /* Hero visual */
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 26px;
+      padding: 1.6rem;
+      background: linear-gradient(145deg, #020814, #172845);
+      border: 1px solid rgba(213, 160, 72, 0.32);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+      font-size: 0.85rem;
+    }
+
+    .hero-card-title {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--texto-gris);
+    }
+
+    .hero-price-badge {
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(213, 160, 72, 0.6);
+      font-size: 0.8rem;
+      color: var(--dorado);
+      background: rgba(3, 9, 18, 0.85);
+    }
+
+    .hero-card-main {
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .hero-card-main-placeholder {
+      height: 220px;
+      background-image: linear-gradient(
+          135deg,
+          rgba(213, 160, 72, 0.3),
+          transparent
+        ),
+        url("https://images.pexels.com/photos/439391/pexels-photo-439391.jpeg?auto=compress&cs=tinysrgb&w=1200");
+      background-size: cover;
+      background-position: center;
+      filter: saturate(1.1) contrast(1.05);
+      transform: scale(1.03);
+    }
+
+    .hero-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: var(--texto-gris);
+    }
+
+    .hero-card-footer span strong {
+      color: var(--texto-claro);
+    }
+
+    .hero-floating-tag {
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px 0 0 999px;
+      background: radial-gradient(circle at top left, #d5a048 0, #7c5a1c 85%);
+      color: #111;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      box-shadow: 0 22px 45px rgba(213, 160, 72, 0.6);
+      animation: floatTag 4s ease-in-out infinite;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 5rem 1.5rem 4.5rem;
+      scroll-margin-top: 80px; /* fallback por si no anda el JS */
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--texto-gris);
+      max-width: 23rem;
+    }
+
+    /* PROPIEDADES */
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: linear-gradient(145deg, #050a16, #131f37);
+      border-radius: var(--radius-card);
+      border: 1px solid rgba(213, 160, 72, 0.28);
+      overflow: hidden;
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.85);
+      transform: translateY(0);
+      transition: transform var(--transition-base),
+        box-shadow var(--transition-base),
+        border-color var(--transition-base);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(213, 160, 72, 0.7);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    .card-img {
+      height: 190px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card-body {
+      padding: 1.1rem 1.2rem 1.3rem;
+    }
+
+    .card-location {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--texto-gris);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+      color: var(--texto-gris);
+    }
+
+    .card-meta strong {
+      color: var(--dorado);
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(213, 160, 72, 0.55);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--texto-gris);
+    }
+
+    /* SOBRE / SERVICIOS */
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .two-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .about-text p {
+      color: var(--texto-gris);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .services-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
+      font-size: 0.9rem;
+      color: var(--texto-gris);
+      margin-top: 1.2rem;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+
+    .service-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(213, 160, 72, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--dorado);
+    }
+
+    /* CONTACTO */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-panel {
+      border-radius: 22px;
+      padding: 1.9rem 1.7rem;
+      background: linear-gradient(135deg, #020814, #111f39);
+      border: 1px solid rgba(213, 160, 72, 0.45);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .contact-panel h3 {
+      font-family: "Playfair Display", serif;
+      margin-bottom: 1.2rem;
+      font-size: 1.2rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .form-group {
+      flex: 1 1 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 1rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--texto-gris);
+    }
+
+    input,
+    select,
+    textarea {
+      background: rgba(2, 8, 20, 0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(213, 160, 72, 0.38);
+      padding: 0.7rem 0.9rem;
+      color: var(--texto-claro);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color var(--transition-base),
+        box-shadow var(--transition-base), background var(--transition-base);
+    }
+
+    textarea {
+      border-radius: 16px;
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(213, 160, 72, 0.9);
+      box-shadow: 0 0 0 1px rgba(213, 160, 72, 0.6);
+      background: rgba(2, 8, 20, 0.98);
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: var(--texto-gris);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-info strong {
+      color: var(--texto-claro);
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid rgba(213, 160, 72, 0.3);
+      background: #020814;
+      padding: 1.8rem 1.5rem 1.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+      color: var(--texto-gris);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.7rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--dorado);
+    }
+
+    /* BOTÓN FLOTANTE WHATSAPP */
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      background: #25d366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+      z-index: 30;
+      transition: transform var(--transition-base),
+        box-shadow var(--transition-base), filter var(--transition-base);
+    }
+
+    .whatsapp-float span {
+      font-size: 1.9rem;
+      color: #fff;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.9);
+      filter: brightness(1.06);
+    }
+
+    /* ANIMACIONES BASE */
+
+    @keyframes logoFade {
+      0% {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes floatTag {
+      0%,
+      100% {
+        transform: translateY(-50%) translateX(0);
+      }
+      50% {
+        transform: translateY(-55%) translateX(-6px);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .reveal-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAV -->
+    <header>
+      <nav class="nav">
+        <div class="nav-left">
+          <div class="nav-logo">
+            <!-- Reemplazá la ruta de la imagen por tu archivo real -->
+            <img src="C:\Users\timbo\Desktop\PAGINA web\INDEX/logo-grupo-silos.jpg.jpg" alt="Grupo Silos" />
+          </div>
+          <div class="nav-title">
+            <h1>Grupo Silos</h1>
+            <span>Real Estate</span>
+          </div>
+        </div>
+
+        <div class="nav-center">
+          <a href="#propiedades" class="nav-link">Propiedades</a>
+          <a href="#sobre" class="nav-link">Sobre nosotros</a>
+          <a href="#contacto" class="nav-link">Contacto</a>
+        </div>
+
+        <div class="nav-right">
+          <!-- Links de redes: poné tus URL reales -->
+          <a class="social-btn" href="https://instagram.com" target="_blank" rel="noreferrer">IG</a>
+          <a class="social-btn" href="https://www.linkedin.com" target="_blank" rel="noreferrer">IN</a>
+          <button class="nav-cta" onclick="scrollToSection('contacto')">
+            Agendar
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero" id="inicio">
+        <div class="hero-copy reveal">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Real estate de alto nivel
+          </div>
+          <h2>
+            Propiedades que<br />
+            <span class="highlight">cuidan tu patrimonio.</span>
+          </h2>
+          <p>
+            Selección curada de activos premium en ubicaciones clave, para
+            vivir o invertir con visión de largo plazo.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="scrollToSection('propiedades')">
+              Ver propiedades
+            </button>
+            <button class="btn btn-ghost" onclick="scrollToSection('contacto')">
+              Hablar con un asesor
+            </button>
+          </div>
+
+          <div class="hero-meta">
+            <span>
+              <strong>+15</strong>
+              años de experiencia
+            </span>
+            <span>
+              <strong>Alta gama</strong>
+              residencial & corporativo
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <div class="hero-card-title">Residencia Torre Silos</div>
+              <div class="hero-price-badge">USD 720.000</div>
+            </div>
+            <div class="hero-card-main">
+              <div class="hero-card-main-placeholder"></div>
+            </div>
+            <div class="hero-card-footer">
+              <span>
+                <strong>Recoleta · Buenos Aires</strong>
+                3 suites · 2 cocheras
+              </span>
+              <span>
+                <strong>Cap rate</strong>
+                5,4% anual
+              </span>
+            </div>
+            <div class="hero-floating-tag">
+              Portfolio&nbsp;Premium
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROPIEDADES DESTACADAS -->
+      <section id="propiedades">
+        <div class="section-inner">
+          <div class="section-header reveal">
+            <h3 class="section-title">Propiedades</h3>
+            <p class="section-subtitle">
+              Un portfolio acotado y cuidado, pensado para perfiles que buscan
+              calidad antes que cantidad.
+            </p>
+          </div>
+
+          <div class="cards-grid">
+            <article class="card reveal">
+              <div
+                class="card-img"
+                style="
+                  background-image: url('https://images.pexels.com/photos/439227/pexels-photo-439227.jpeg?auto=compress&cs=tinysrgb&w=1200');
+                "
+              ></div>
+              <div class="card-body">
+                <div class="card-location">Puerto Madero</div>
+                <h4 class="card-title">Sky Residences Silos</h4>
+                <div class="card-meta">
+                  <span><strong>Desde USD 480.000</strong></span>
+                  <span class="pill">Vista al río</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div
+                class="card-img"
+                style="
+                  background-image: url('https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1200');
+                "
+              ></div>
+              <div class="card-body">
+                <div class="card-location">Nordelta</div>
+                <h4 class="card-title">Harbor Loft Silos</h4>
+                <div class="card-meta">
+                  <span><strong>Desde USD 310.000</strong></span>
+                  <span class="pill">Renta temporal</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card reveal">
+              <div
+                class="card-img"
+                style="
+                  background-image: url('https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg?auto=compress&cs=tinysrgb&w=1200');
+                "
+              ></div>
+              <div class="card-body">
+                <div class="card-location">Distrito financiero</div>
+                <h4 class="card-title">Silos Corporate Offices</h4>
+                <div class="card-meta">
+                  <span><strong>Consultar</strong></span>
+                  <span class="pill">Oficinas AAA</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOBRE / SERVICIOS -->
+      <section id="sobre">
+        <div class="section-inner two-cols">
+          <div class="about-text reveal">
+            <h3 class="section-title">Sobre grupo silos</h3>
+            <p>
+              Combinamos visión financiera y conocimiento del mercado para
+              acompañarte en cada decisión inmobiliaria importante.
+            </p>
+            <p>
+              Trabajamos con un número limitado de operaciones para mantener el
+              foco en el detalle y en la relación a largo plazo.
+            </p>
+          </div>
+
+          <div class="reveal">
+            <h3 class="section-title">Servicios</h3>
+            <div class="services-list">
+              <div class="service-item">
+                <div class="service-icon">✓</div>
+                <div>Compra y venta de propiedades de alta gama.</div>
+              </div>
+              <div class="service-item">
+                <div class="service-icon">✓</div>
+                <div>Asesoría de inversión y armado de portfolio.</div>
+              </div>
+              <div class="service-item">
+                <div class="service-icon">✓</div>
+                <div>Administración y renta con reportes claros.</div>
+              </div>
+              <div class="service-item">
+                <div class="service-icon">✓</div>
+                <div>Búsqueda a medida para familias y empresas.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section id="contacto">
+        <div class="section-inner contact-grid">
+          <div class="contact-panel reveal">
+            <h3>Coordiná una reunión</h3>
+
+            <form>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="nombre">Nombre</label>
+                  <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    placeholder="Juan Pérez"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="tu@email.com"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="telefono">Teléfono</label>
+                  <input
+                    type="tel"
+                    id="telefono"
+                    name="telefono"
+                    placeholder="+54 9 ..."
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="interes">Interés</label>
+                  <select id="interes" name="interes">
+                    <option value="">Seleccionar</option>
+                    <option>Comprar</option>
+                    <option>Invertir</option>
+                    <option>Vender</option>
+                    <option>Administración</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="mensaje">Mensaje</label>
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  placeholder="Contanos qué estás buscando..."
+                ></textarea>
+              </div>
+
+              <div style="margin-top: 0.9rem; display: flex; justify-content: flex-end;">
+                <button type="submit" class="btn btn-primary">
+                  Enviar consulta
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="contact-info reveal">
+            <p>
+              <strong>Contacto directo</strong><br />
+              Tel: +54 11 0000-0000<br />
+              Email: contacto@gruposilos.com
+            </p>
+
+            <p>
+              <strong>Ubicación</strong><br />
+              Ciudad de Buenos Aires · Reuniones presenciales y virtuales.
+            </p>
+
+            <p>
+              También podés escribirnos por Instagram o LinkedIn y coordinamos
+              la primera llamada.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> Grupo Silos Real Estate.</div>
+        <div class="footer-links">
+          <a href="#propiedades" class="nav-link">Propiedades</a>
+          <a href="#sobre" class="nav-link">Estudio</a>
+          <a href="#contacto" class="nav-link">Contacto</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP (reemplazá el número del wa.me) -->
+  <a
+    href="https://wa.me/5491144772126"
+    target="_blank"
+    rel="noreferrer"
+    class="whatsapp-float"
+    aria-label="Contactar por WhatsApp"
+  >
+    <span>🟢</span>
+  </a>
+
+  <script>
+    // Año dinámico
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Animaciones on-scroll
+    const reveals = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    reveals.forEach((el) => observer.observe(el));
+
+    // Scroll suave centrando la sección en pantalla
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+
+    // Aplicar scroll centrado a todos los links con hash
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (!href || !href.startsWith("#")) return;
+        const id = href.slice(1);
+        const target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        scrollToSection(id);
+      });
+    });
+  </script>
+</body>
+</html>
